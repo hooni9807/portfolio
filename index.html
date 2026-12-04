@@ -111,6 +111,9 @@ figcaption{margin-top:.6rem;font-size:.8125rem;color:var(--muted)}
 .sheet:hover{border-color:var(--indigo)}
 .fig-gap{margin-top:1.4rem}
 .dm-pick{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto .9rem;padding:4px;border-radius:999px;background:#1F242B;border:1px solid #2c333c}.dm-pick button{border:0;padding:.4rem .9rem;border-radius:999px;background:transparent;color:var(--muted);font:700 .75rem/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}.dm-pick button[aria-selected="true"]{background:#e8eef9;color:#16202c}.dm-pick button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.dm-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 .9rem}.dm-sum div{padding:.5rem .6rem;border-radius:10px;background:#1F242B;border:1px solid #2c333c}.dm-sum span{display:block;font-size:.625rem;color:var(--muted)}.dm-sum b{display:block;margin-top:.15rem;font:700 .8125rem/1.3 inherit;color:#e8eef9;font-variant-numeric:tabular-nums}
+@media(max-width:34rem){.dm-sum{grid-template-columns:repeat(2,1fr)}}
+.dm-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin:2rem 0 .8rem;font-size:1rem;color:#e8eef9}.dm-h span{padding:.15rem .6rem;border-radius:999px;background:#a8423a;color:#fff;font-size:.7rem}.dm-h small{font-weight:500;font-size:.72rem;color:var(--muted)}
 .inj .p-cam{background:#10161B}.inj-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .inj-now{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 .4rem;min-height:1.9rem;font-size:.75rem}.inj-now time{font:600 .6875rem var(--mono);color:#7d8a83}.inj-chips{display:flex;gap:.3rem}.inj-chip{display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .55rem;border-radius:999px;font-weight:700;font-size:.72rem;animation:inj-pop .3s ease}.inj-chip.b{background:#fbe9e7;color:#a8423a}.inj-chip.w{background:#fdf0e3;color:#a8622a}.inj-chip.l{background:#eceffa;color:#4f5a8a}.inj-rail li.fp{background:repeating-linear-gradient(135deg,#eef1ec 0 4px,#e2e6f3 4px 8px)}.inj-chip.none{background:#eef1ec;color:#7b8a80}.inj-say{font-style:normal;color:#6c7a72;font-size:.72rem}
 .inj-rail{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;list-style:none;padding:0;margin:.2rem 0 .6rem}.inj-rail li{position:relative;height:1.4rem;border-radius:6px;background:#eef1ec;display:flex;gap:2px;align-items:center;justify-content:center;font-size:.7rem;transition:transform .2s,box-shadow .2s}.inj-rail li.on{transform:translateY(-2px);box-shadow:0 0 0 2px #203f33}.inj-rail li.miss::after{content:'놓침';font-size:.6rem;color:#9aa49c}
@@ -676,6 +679,12 @@ const cddMock = `
 </div>`;
 
 const pawMock = `
+<div class="dm-pick" data-pick="t12" role="tablist" aria-label="테스트 영상 바꾸기"><button type="button" role="tab" data-dm="t1" aria-selected="true">테스트 1 · 정면 35초</button><button type="button" role="tab" data-dm="q2" aria-selected="false">테스트 2 · 천장 광각 45초</button></div>
+<div class="dm-sum" aria-live="polite">
+  <div><span>영상</span><b data-k="cam">정면 · 35초</b></div><div><span>장면 구간</span><b data-k="seg">15개</b></div>
+  <div><span>움직임 추적</span><b data-k="mv">인식 12회</b></div><div><span>소리 분석</span><b data-k="snd">짖음 3 · 낑낑 1</b></div>
+</div>
+<div class="t1">
 <p class="now" aria-hidden="true">홈캠 관찰실 · 35초 테스트 영상 분석</p>
 <div class="paw" role="img" aria-label="PawDay 홈캠 관찰실의 동작 예시. 35초 테스트 영상이 재생되는 동안 강아지 위의 두부 이름표 박스가 실제 인식 위치를 따라 움직이고, 아래 장면 타임라인에서 지금 행동이 표시돼요. AI가 본 장면 12개가 하나씩 체크되고, 6초·7초·25초의 짖음과 18초의 낑낑거림이 감지돼요. 마지막에 어제 어땠는지 묻자 근거 장면과 함께 답해요.">
   <div class="p-bar" aria-hidden="true"><i></i><i></i><i></i><span>playspp.site</span></div>
@@ -692,11 +701,8 @@ const pawMock = `
     <p class="p-now"><i></i><time>00:00</time><span></span><em>AI 0/12</em></p>
     <div class="p-legend"><span style="--c:var(--pr)">휴식</span><span style="--c:var(--po)">이동·활동</span><span style="--c:var(--pf)">그릇 주변</span><span style="--c:var(--pb)">짖음</span><span style="--c:var(--pw)">낑낑거림</span><span style="--c:var(--pg)">AI가 본 장면</span></div>
   </div>
-</div>`;
-
-const paw2Mock = `
-<div class="dm-pick" role="tablist" aria-label="테스트 영상 고르기"><button type="button" role="tab" data-dm="q2" aria-selected="true">테스트 2 · 동작·소리</button><button type="button" role="tab" data-dm="inj" aria-selected="false">테스트 3 · 다침 신호</button></div>
-<div class="q2">
+</div></div>
+<div class="q2" hidden>
 <p class="now" aria-hidden="true">테스트 2 · 천장 광각 45초 모션 리플레이</p>
 <div class="paw" role="group" aria-label="PawDay 테스트 2 모션 리플레이의 동작 예시. 천장 모서리 광각으로 찍은 45초 영상에서 화면의 5~15%로 작게 보이는 강아지를 0.5초 간격 인식 위치로 따라가요. 오른쪽 동선 지도에 이동 경로가 장면 색으로 그려지고, 박스 중심으로 계산한 이동 속도 그래프가 15초·30초 편집 경계에서 끊겨요. 소리 파형에서 11초 낑낑거림과 33초·34초 짖음 3개를 찾고, 발소리 같은 생활 소리는 무시해요. 마지막에 원본·240p·강한 압축·야간 화질별 장면 분류와 위치 찾기 결과가 나와요.">
   <div class="p-bar" aria-hidden="true"><i></i><i></i><i></i><span>playspp.site · 동작·소리</span></div>
@@ -735,7 +741,11 @@ const paw2Mock = `
 </div>
 <figcaption>테스트 2 영상(AI 생성 클립 3개를 이음)의 실제 인식 위치·소리 파형·평가 결과로 다시 재생한 것 · 물 마시기 장면은 입과 그릇이 가려져 확인 불가</figcaption>
 </div>
-<div class="inj" hidden>
+`;
+
+const paw2Mock = `
+<div class="inj">
+<h4 class="dm-h"><span>테스트 3</span>다침 신호 확인 <small>상처 · 출혈 · 절뚝거림 · 낑낑 소리</small></h4>
 <p class="now" aria-hidden="true">테스트 3 · 다침 신호 20초 · 종류별 확인</p>
 <div class="paw" role="group" aria-label="PawDay 다침 신호 확인의 동작 예시. 20초 홈캠 영상에서 강아지 엉덩이의 붉은 상처, 바닥 핏방울, 후반 10초의 뒷다리 절뚝거림을 AI가 종류별로 알려요. 상처는 주황 고리, 핏방울은 빨간 고리로 표시되고, 아래에서 장면마다 상처 의심과 출혈 의심 표시가 켜져요. 결과는 출혈 10장면 중 10장면, 상처 11장면 중 10장면, 절뚝거림 3장면 중 2장면이고, 정상으로 걷는 장면을 절뚝거림으로 잘못 본 경우는 없어요. 통증을 진단하지는 않아요.">
   <div class="p-bar" aria-hidden="true"><i></i><i></i><i></i><span>playspp.site · 홈캠 관찰실</span></div>
@@ -981,7 +991,7 @@ const projects = [
  {id:'pawday', when:'2026.11 ~ 2026.12', kind:'개인 프로젝트', org:'우송대학교',
   title:'Gemma 4 · Cloudflare Workers AI 기반 반려견 홈캠 관찰 기록 웹앱 개발', alias:'PawDay', mock:pawMock, after:paw2Mock + podyMock,
   link:{href:'https://playspp.site', label:'PawDay 사이트 열기', note:'playspp.site · 반려 가이드는 바로 읽을 수 있고, 앱은 로그인 후 사용해요'},
-  cap:'실제 35초 테스트 영상(AI 생성)과 그 정답 구간·DETR 인식 위치·소리 시간표로 홈캠 관찰실을 다시 재생한 것 · 상담 문구는 예시',
+  cap:'실제 테스트 영상(AI 생성)의 정답 구간·인식 위치·소리 시간표로 홈캠 관찰실을 다시 재생한 것 · 위 버튼으로 테스트 1(정면 35초)과 테스트 2(천장 광각 45초)를 바꾸면 움직임·소리 분석도 함께 바뀌어요 · 상담 문구는 예시',
   lead:'홈캠 녹화 파일을 올리면 AI가 장면을 휴식·활동·그릇 주변·확인할 장면으로 나눠 시간이 붙은 관찰 기록으로 남기고, 주간·월간 변화와 산책·놀이 같은 돌봄을 근거 장면과 함께 돌아보게 해 주는 반려견 보호자용 반응형 웹앱입니다.',
   role:'기획·설계·개발·시험·배포 (1인)', env:'Firebase(Hosting·Auth·Firestore), Cloudflare Workers AI·Vectorize, Chrome', lang:'JavaScript(ES Modules), Python, HTML, CSS',
   did:['녹화 파일(MP4·WebM·MOV)에서 시간이 붙은 프레임을 최대 12장 뽑아 Gemma 4로 장면마다 종류·설명·확신도를 JSON 스키마로 받는 관찰 파이프라인',
@@ -992,7 +1002,12 @@ const projects = [
        '말로 묻는 AI 상담: 질문의 날짜·기간을 먼저 해석하고 하루 요약을 의미 검색(bge-m3·Vectorize)해 근거 날짜와 함께 답하고, 펫 지식은 신뢰 도메인 웹 검색으로 출처와 함께 답한 뒤 소리로 읽어 줌',
        '포디: 어느 화면에서든 오른쪽 아래 강아지 버튼으로 부르는 핸즈프리 음성 도우미. 핸즈프리를 켜면 “포디야”만 기다리다가(“보디아”처럼 잘못 받아써도 반응) 질문을 듣고, 같은 근거 상담으로 답을 소리로 읽어 줌. 듣기·생각·말하기 상태를 귀·고개·혀 움직임과 화면 낭독기로 함께 알림',
        '조언은 실제로 전달한 기록 ID만 인용하도록 코드가 검사하고, 테스트 기록(30일 시나리오)과 실제 기록을 끝까지 분리',
-       '처음 방문용 튜토리얼, 보호자 계정만 열리는 비공개 앱, 데이터·앱·인사이트·보안 규칙·실서버 테스트'],
+       '시각장애 보호자 중심 접근성: 모든 탭 음성 이동(“보고서 열어 줘”)·Alt+숫자 단축키·화면 요약 듣기·큰 글씨·고대비, 화면 낭독기 알림, axe 검사 색 대비 위반 약 420건 → 0건',
+       '하루 보고서: 달력으로 날짜를 넘기며 하루 통계·장면 시간표·특별 상황을 보고, 말로 날짜·다친 일을 물어 답을 들음. 다침 신호(상처·출혈·절뚝거림·낑낑 소리)가 보이면 포디가 “!” 말풍선과 경고음으로 알리고 “확인했어”로 조치 완료',
+       '하루 일과 정리: 말로 들려준 하루를 받아써 날짜별 일기장으로 정리(Gemma 4가 분류·기분·한 줄 요약), 스페이스로 말하기·S 저장·L 듣기',
+       '홈캠 관찰실 달력: 날짜를 고르거나 말하면 그날 홈캠 영상이 열리고, 분석 결과가 어느 날 기록으로 저장되는지 미리 보여 주며 끝나면 소리로 알림. 업로드 한도(100MB·10분, 60초 이하 권장·AI 장면 12장)를 화면과 음성으로 안내',
+       '소중한 순간 하이라이트: 갤러리 “추억”처럼 날짜별 홈캠에서 주제(쉼·식사·움직임·보살핌)마다 장면 사진을 모아 슬라이드 영상(켄 번즈·자막)으로 재생·WebM 저장, 장면마다 음성 내레이션',
+       '처음 방문용 음성 튜토리얼(8단계), 보호자 계정만 열리는 비공개 앱, 데이터·앱·인사이트·보안 규칙·실서버 테스트'],
   extra:[
    {h:'트러블슈팅과 측정 결과', items:[
      '실제 영상 분석이 항상 실패(502): Gemma 4가 숨은 추론 토큰으로 응답 한도를 다 써서 빈 답이 나옴 → 추론을 끄고 JSON 스키마 강제, 장면당 응답 최대 44초 → 약 2초, 12장 모두 성공',
@@ -1432,17 +1447,19 @@ document.getElementById('list').addEventListener('click', e=>{
   viewer.showModal();
 });
 viewer.addEventListener('click', e=>{ if(e.target===viewer) viewer.close(); });
-// PawDay 테스트 3: 다침 신호 영상 위에 실제 인식 위치·붉은 흔적 위치·AI 관찰 결과를 겹쳐 재생하고, 테스트 2 자리에서 메뉴로 오간다
+// PawDay 테스트 1·2 전환과 테스트 3 다침 신호(아래 단독 영역): 실제 인식 위치·붉은 흔적 위치·AI 관찰 결과를 겹쳐 재생
 {
-  const pick = document.querySelector('.dm-pick');
+  // 테스트 1 ↔ 테스트 2: 같은 자리에서 영상·움직임·소리 패널과 요약 수치를 함께 바꾼다
+  const pick = document.querySelector('[data-pick="t12"]'), sum = document.querySelector('.dm-sum');
+  const SUMS = {t1:{cam:'정면 · 35초',seg:'15개',mv:'인식 12회',snd:'짖음 3 · 낑낑 1'}, q2:{cam:'천장 광각 · 45초',seg:'9개',mv:'0.5초마다 · 90회',snd:'짖음 2 · 낑낑 1'}};
   pick?.addEventListener('click', e => {
-    const b = e.target.closest('[data-dm]'); if(!b) return;
+    const b = e.target.closest('[data-dm]'); if(!b || b.getAttribute('aria-selected') === 'true') return;
     pick.querySelectorAll('[data-dm]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
-    const q = document.querySelector('.q2'), j = document.querySelector('.inj');
-    q.hidden = b.dataset.dm !== 'q2'; j.hidden = b.dataset.dm !== 'inj';
-    q.querySelector('video')?.[q.hidden ? 'pause' : 'play']?.()?.catch?.(()=>{});
-    j.querySelector('video')?.[j.hidden ? 'pause' : 'play']?.()?.catch?.(()=>{});
+    const show = b.dataset.dm, t1 = document.querySelector('.t1'), q = document.querySelector('.q2');
+    for(const [el, k] of [[t1,'t1'],[q,'q2']]){ el.hidden = k !== show; const v = el.querySelector('video'); if(el.hidden) v?.pause(); else if(!reduceMotion){ v.preload = 'auto'; v.play()?.catch?.(()=>{}); } }
+    sum.querySelectorAll('[data-k]').forEach(x => { x.textContent = SUMS[show][x.dataset.k]; x.animate?.([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'}); });
   });
+  pick?.addEventListener('keydown', e => { if(!/Arrow(Left|Right)/.test(e.key)) return; const bs = [...pick.querySelectorAll('[data-dm]')], n = bs[(bs.indexOf(document.activeElement) + 1) % bs.length]; n.focus(); n.click(); });
   const inj = document.querySelector('.inj');
   if(inj){
     const v = inj.querySelector('video'), cv = inj.querySelector('.inj-cv'), tc = inj.querySelector('.inj-tc');
@@ -1493,7 +1510,7 @@ const TR = [[0.6, 0.392, 0.31, 0.302, 0.325], [1.9, 0.438, 0.358, 0.308, 0.29], 
     const loop = () => { paint(); if(!v.paused) raf = requestAnimationFrame(loop); };
     v.addEventListener('play', loop); ['seeked','pause','loadeddata'].forEach(e => v.addEventListener(e, paint));
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    new IntersectionObserver(([e]) => { if(e.isIntersecting && !inj.hidden){ if(!reduce) v.play().catch(()=>{}); else { v.currentTime = 13.1; } } else v.pause(); }, {threshold:.35}).observe(inj);
+    new IntersectionObserver(([e]) => { if(e.isIntersecting){ if(!reduce) v.play().catch(()=>{}); else { v.currentTime = 13.1; } } else v.pause(); }, {threshold:.35}).observe(inj);
   }
 }
 </script>
