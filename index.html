@@ -1166,7 +1166,7 @@ if(pawBox){
   v.addEventListener('ended', () => {
     cancelAnimationFrame(raf); clearTimeout(toastTimer); toast.classList.remove('on'); pawBox.classList.add('asking'); dotEls.forEach(e=>show(e,true)); now.querySelector('em').textContent = 'AI 12/12'; cap.textContent = 'AI 상담 · 근거 장면과 함께 답해요';
     setTimeout(()=>show(ask[0], true), 300); setTimeout(()=>show(ask[1], true), 1300);
-    setTimeout(()=>{ reset(); v.play().then(()=>{ raf = requestAnimationFrame(draw); }).catch(()=>{}); }, 5200);
+    setTimeout(()=>{ reset(); document.querySelector('[data-pick="t12"] [data-dm="q2"]')?.click(); }, 5200); // 끝나면 테스트 2로 이어서
   });
   if(reduceMotion){ // 움직임 줄이기: 분석이 끝난 장면 하나만 보여 준다
     v.preload = 'metadata'; v.addEventListener('loadedmetadata', ()=>{ v.currentTime = 4.2; }, {once:true});
@@ -1256,7 +1256,7 @@ if(q2){
     snd.querySelector('.w').style.display = v.muted ? 'none' : ''; snd.querySelector('.x').style.display = v.muted ? '' : 'none'; });
   snd.querySelector('.w').style.display = 'none';
   v.playbackRate = 1.5;
-  v.addEventListener('ended', () => { finish(); setTimeout(() => { reset(); v.play().then(() => { raf = requestAnimationFrame(draw); }).catch(() => {}); }, 6500); });
+  v.addEventListener('ended', () => { finish(); setTimeout(() => { reset(); document.querySelector('[data-pick="t12"] [data-dm="t1"]')?.click(); }, 6500); }); // 끝나면 다시 테스트 1로
   if(reduceMotion){ // 움직임 줄이기: 다 그려진 상태 한 장과 화질별 결과를 보여 준다
     v.preload = 'metadata'; v.addEventListener('loadedmetadata', () => { v.currentTime = 44.9; }, {once:true});
     v.addEventListener('seeked', () => { draw(); cancelAnimationFrame(raf); finish(); }, {once:true});
